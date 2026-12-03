@@ -1,0 +1,200 @@
+/* Back navigation */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+    .back-link:hover {
+        color: var(--color-primary);
+    }
+
+
+/* Brand details */
+
+.brand-details-header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 32px;
+    margin-bottom: 40px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.brand-details-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 96px;
+    height: 96px;
+    background: rgba(163, 230, 53, 0.1);
+    color: var(--color-primary);
+    border-radius: var(--radius-lg);
+}
+
+.brand-details-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+    .brand-details-info h1 {
+        font-size: 36px;
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    .brand-details-info p {
+        color: var(--color-text-muted);
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+.section-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+
+/* Drink card */
+
+.drink-flavor {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.drink-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 14px;
+}
+
+    .drink-rating svg {
+        color: #fbbf24;
+    }
+
+    .drink-rating span {
+        color: var(--color-text-muted);
+        font-size: 12px;
+    }
+
+.drink-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    padding: 16px 0;
+    margin-top: 4px;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.drink-spec {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+}
+
+    .drink-spec span {
+        color: var(--color-text-muted);
+    }
+
+    .drink-spec strong {
+        font-weight: 500;
+        text-align: right;
+    }
+
+.drink-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+.drink-price {
+    color: var(--color-primary);
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.drink-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+    .drink-link svg {
+        transition: transform var(--transition-fast);
+    }
+
+    .drink-link:hover svg {
+        transform: translateX(4px);
+    }
+
+
+/* Filters */
+
+.drink-filters {
+    flex-wrap: wrap;
+}
+
+    .drink-filters .filter-input {
+        min-width: 150px;
+    }
+
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+    .brand-details-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 24px;
+    }
+
+    .brand-details-icon {
+        width: 72px;
+        height: 72px;
+    }
+
+    .brand-details-info h1 {
+        font-size: 28px;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .drink-filters .filter-input {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drink-link svg {
+        transition: none;
+    }
+}

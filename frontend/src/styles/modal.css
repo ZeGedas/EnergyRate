@@ -1,0 +1,117 @@
+/* Modal */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    width: calc(100% - 32px);
+    max-width: 560px;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow-y: auto;
+    animation: modal-appear 200ms ease both;
+}
+
+    .modal::backdrop {
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+    }
+
+.modal-content {
+    padding: 28px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+    .modal-header h2 {
+        font-size: 22px;
+        font-weight: 700;
+    }
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 8px;
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* Confirmation modal */
+
+.confirm-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 4px 0 24px;
+    text-align: center;
+}
+
+    .confirm-content p {
+        color: var(--color-text-muted);
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+.confirm-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+    border-radius: 50%;
+}
+
+
+/* Animation */
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 768px) {
+    .modal-content {
+        padding: 20px;
+    }
+
+    .modal-header h2 {
+        font-size: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal {
+        animation: none;
+    }
+}

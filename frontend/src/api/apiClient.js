@@ -5,7 +5,6 @@ import {
     saveSession,
     clearSession
 } from './tokenStorage';
-import { LucideTableConfig } from 'lucide-react';
 
 const apiClient = axios.create({
     baseURL: import.meta.env.VITE_API_URL,
@@ -28,7 +27,7 @@ apiClient.interceptors.request.use(config => {
     const session = getSession();
 
     if (session?.accessToken) {
-        LucideTableConfig.headers.Authorization = `Bearer ${session.accessToken}`;
+        config.headers.Authorization = `Bearer ${session.accessToken}`;
     }
 
     return config;

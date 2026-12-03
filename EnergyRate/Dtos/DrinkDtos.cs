@@ -1,6 +1,5 @@
 ﻿namespace EnergyRate.Dtos
 {
-
     public record DrinkResponse(
         int Id,
         int BrandId,
@@ -9,6 +8,11 @@
         decimal CaffeineMgPer100ml,
         int VolumeMl,
         decimal Price,
+        string? ImageUrl,
+        double ImageScale,
+        double ImageOffsetX,
+        double ImageOffsetY,
+        string ImageBackground,
         DateTime CreatedAt,
         double? AverageRating,
         int ReviewCount,
@@ -20,7 +24,12 @@
         string Flavor,
         decimal CaffeineMgPer100ml,
         int VolumeMl,
-        decimal Price
+        decimal Price,
+        string? ImageUrl = null,
+        double ImageScale = 1.0,
+        double ImageOffsetX = 0,
+        double ImageOffsetY = 0,
+        string ImageBackground = "#101114"
     );
 
     public record DrinkUpdateRequest(
@@ -28,7 +37,12 @@
         string Flavor,
         decimal CaffeineMgPer100ml,
         int VolumeMl,
-        decimal Price
+        decimal Price,
+        string? ImageUrl = null,
+        double ImageScale = 1.0,
+        double ImageOffsetX = 0,
+        double ImageOffsetY = 0,
+        string ImageBackground = "#101114"
     );
 
     public class DrinkQuery : PaginationQuery

@@ -16,6 +16,7 @@ namespace EnergyRate.Data
         {
             modelBuilder.Entity<Brand>().HasIndex(b => b.Name).IsUnique();
             modelBuilder.Entity<User>().HasIndex(u => u.Email).IsUnique();
+            modelBuilder.Entity<Drink>().HasIndex(d => new { d.BrandId, d.Name }).IsUnique();
 
             modelBuilder.Entity<Drink>()
                 .HasOne(d => d.Brand)

@@ -13,6 +13,12 @@
         public decimal Price { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+        public string? ImageUrl { get; set; }
+        public double ImageScale { get; set; } = 1.0;
+        public double ImageOffsetX { get; set; } = 0;
+        public double ImageOffsetY { get; set; } = 0;
+        public string ImageBackground { get; set; } = "#101114";
+
         public List<Review> Reviews { get; set; } = new();
     }
 }

@@ -40,6 +40,22 @@ namespace EnergyRate.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
+                    b.Property<string>("ImageBackground")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<double>("ImageOffsetX")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("ImageOffsetY")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("ImageScale")
+                        .HasColumnType("double precision");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("text");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
@@ -73,6 +89,22 @@ namespace EnergyRate.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("ImageBackground")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<double>("ImageOffsetX")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("ImageOffsetY")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("ImageScale")
+                        .HasColumnType("double precision");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("text");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
@@ -85,7 +117,8 @@ namespace EnergyRate.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BrandId");
+                    b.HasIndex("BrandId", "Name")
+                        .IsUnique();
 
                     b.ToTable("Drinks");
                 });

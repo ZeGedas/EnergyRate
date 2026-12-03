@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.AspNetCore.Authorization;
+using EnergyRate.Utils;
 
 namespace EnergyRate.Controllers
 {
@@ -25,19 +26,56 @@ namespace EnergyRate.Controllers
             decimal CaffeineMgPer100ml,
             int VolumeMl,
             decimal Price,
+            string? ImageUrl,
+            double ImageScale,
+            double ImageOffsetX,
+            double ImageOffsetY,
+            string ImageBackground,
             DateTime CreatedAt,
             double? AverageRating,
             int ReviewCount
         );
 
         private DrinkResponse ToResponse(DrinkProjection drink) => new(
-            drink.Id, drink.BrandId, drink.Name, drink.Flavor, drink.CaffeineMgPer100ml,
-            drink.VolumeMl, drink.Price, drink.CreatedAt, drink.AverageRating, drink.ReviewCount,
+            drink.Id,
+            drink.BrandId,
+            drink.Name,
+            drink.Flavor,
+            drink.CaffeineMgPer100ml,
+            drink.VolumeMl,
+            drink.Price,
+            drink.ImageUrl,
+            drink.ImageScale,
+            drink.ImageOffsetX,
+            drink.ImageOffsetY,
+            drink.ImageBackground,
+            drink.CreatedAt,
+            drink.AverageRating,
+            drink.ReviewCount,
             new Dictionary<string, string>
             {
-                ["self"] = Url.Action(nameof(GetOne), new { brandId = drink.BrandId, drinkId = drink.Id })!,
-                ["brand"] = Url.Action("GetOne", "Brands", new { brandId = drink.BrandId })!,
-                ["reviews"] = Url.Action("GetList", "Reviews", new { brandId = drink.BrandId, drinkId = drink.Id }) ?? ""
+                ["self"] = Url.Action(
+                    nameof(GetOne),
+                    new
+                    {
+                        brandId = drink.BrandId,
+                        drinkId = drink.Id
+                    }
+                )!,
+                ["brand"] = Url.Action(
+                    "GetOne",
+                    "Brands",
+                    new { brandId = drink.BrandId }
+                )!,
+                ["reviews"] = Url.Action(
+                    "GetList",
+                    "Reviews",
+                    new
+                    {
+                        brandId = drink.BrandId,
+                        drinkId = drink.Id
+                    }
+                ) ?? ""
             });
 
         private IQueryable<DrinkProjection> Project(IQueryable<Drink> q) => q.Select(drink => new DrinkProjection(
@@ -49,6 +87,11 @@ namespace EnergyRate.Controllers
             drink.CaffeineMgPer100ml,
             drink.VolumeMl,
             drink.Price,
+            drink.ImageUrl,
+            drink.ImageScale,
+            drink.ImageOffsetX,
+            drink.ImageOffsetY,
+            drink.ImageBackground,
             drink.CreatedAt,
             drink.Reviews.Average(r => (double?)r.Rating),
             drink.Reviews.Count()
@@ -152,6 +195,26 @@ namespace EnergyRate.Controllers
                 return UnprocessableEntity(new { message = "Price must be non-negative" });
             }
 
+            if (!ImageUrlValidator.IsValid(request.ImageUrl))
+            {
+                return UnprocessableEntity(new
+                {
+                    message = "Image URL must be a valid HTTPS URL."
+                });
+            }
+            if (!ImageSettingsValidator.IsValid(
+                request.ImageScale,
+                request.ImageOffsetX,
+                request.ImageOffsetY,
+                request.ImageBackground
+            ))
+            {
+                return UnprocessableEntity(new
+                {
+                    message = "Invalid image settings."
+                });
+            }
+
             var alreadyExistsDrink = await _db.Drinks.AnyAsync(d => d.BrandId == brandId && d.Name.ToLower() == request.Name.ToLower());
             if (alreadyExistsDrink)
             {
@@ -165,7 +228,12 @@ namespace EnergyRate.Controllers
                 Flavor = request.Flavor,
                 CaffeineMgPer100ml = request.CaffeineMgPer100ml,
                 VolumeMl = (int)request.VolumeMl,
-                Price = request.Price
+                Price = request.Price,
+                ImageUrl = ImageUrlValidator.Normalize(request.ImageUrl),
+                ImageScale = request.ImageScale,
+                ImageOffsetX = request.ImageOffsetX,
+                ImageOffsetY = request.ImageOffsetY,
+                ImageBackground = request.ImageBackground
             };
             _db.Drinks.Add(drink);
             await _db.SaveChangesAsync();
@@ -179,6 +247,11 @@ namespace EnergyRate.Controllers
                 drink.CaffeineMgPer100ml,
                 drink.VolumeMl,
                 drink.Price,
+                drink.ImageUrl,
+                drink.ImageScale,
+                drink.ImageOffsetX,
+                drink.ImageOffsetY,
+                drink.ImageBackground,
                 drink.CreatedAt,
                 null,
                 0
@@ -193,6 +266,7 @@ namespace EnergyRate.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(StatusCodes.Status409Conflict)]
         public async Task<IActionResult> Update(int brandId, int drinkId, [FromBody] DrinkUpdateRequest request)
         {
             if (!await BrandExists(brandId))
@@ -225,11 +299,50 @@ namespace EnergyRate.Controllers
                 return UnprocessableEntity(new { message = "Price must be non-negative" });
             }
 
+            if (!ImageUrlValidator.IsValid(request.ImageUrl))
+            {
+                return UnprocessableEntity(new
+                {
+                    message = "Image URL must be a valid HTTPS URL."
+                });
+            }
+            if (!ImageSettingsValidator.IsValid(
+                request.ImageScale,
+                request.ImageOffsetX,
+                request.ImageOffsetY,
+                request.ImageBackground
+            ))
+            {
+                return UnprocessableEntity(new
+                {
+                    message = "Invalid image settings."
+                });
+            }
+
+            var duplicateExists = await _db.Drinks.AnyAsync(d =>
+                d.BrandId == brandId &&
+                d.Id != drinkId &&
+                d.Name == request.Name
+            );
+
+            if (duplicateExists)
+            {
+                return Conflict(new
+                {
+                    message = "A drink with this name already exists for this brand."
+                });
+            }
+
             drink.Name = request.Name;
             drink.Flavor = request.Flavor;
             drink.CaffeineMgPer100ml = request.CaffeineMgPer100ml;
             drink.VolumeMl = (int)request.VolumeMl;
             drink.Price = request.Price;
+            drink.ImageUrl = ImageUrlValidator.Normalize(request.ImageUrl);
+            drink.ImageScale = request.ImageScale;
+            drink.ImageOffsetX = request.ImageOffsetX;
+            drink.ImageOffsetY = request.ImageOffsetY;
+            drink.ImageBackground = request.ImageBackground;
             await _db.SaveChangesAsync();
             return NoContent();
         }

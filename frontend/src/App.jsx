@@ -8,6 +8,9 @@ import BrandsPage from './pages/BrandsPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import NotFoundPage from './pages/NotFoundPage';
+import BrandDetailsPage from './pages/BrandDetailsPage';
+import DrinkDetailsPage from './pages/DrinkDetailsPage';
+import ReviewDetailsPage from './pages/ReviewDetailsPage';
 
 function App() {
     return (
@@ -28,6 +31,21 @@ function App() {
                     <Route
                         path="/brands"
                         element={<BrandsPage />}
+                    />
+
+                    <Route
+                        path="/brands/:brandId"
+                        element={<BrandDetailsPage />}
+                    />
+
+                    <Route
+                        path="/brands/:brandId/drinks/:drinkId"
+                        element={<DrinkDetailsPage />}
+                    />
+
+                    <Route
+                        path="/brands/:brandId/drinks/:drinkId/reviews/:reviewId"
+                        element={<ReviewDetailsPage />}
                     />
 
                 </Route>

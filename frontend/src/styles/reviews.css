@@ -1,0 +1,276 @@
+/* Drink details */
+
+.drink-details-header {
+    padding: 32px;
+    margin-bottom: 40px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.drink-details-main {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.drink-brand-name {
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.average-star {
+    color: #fbbf24 !important;
+    font-size: 22px !important;
+}
+
+.drink-details-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding-top: 24px;
+    margin-top: 24px;
+    border-top: 1px solid var(--color-border);
+}
+
+.drink-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .drink-stat span {
+        color: var(--color-text-muted);
+        font-size: 13px;
+    }
+
+    .drink-stat strong {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+
+/* Reviews list */
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.review-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--transition-fast);
+}
+
+    .review-card:hover {
+        border-color: var(--color-text-muted);
+    }
+
+.review-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.review-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    background: var(--color-background);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+}
+
+.review-author-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+    .review-author-info strong {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .review-author-info span {
+        color: var(--color-text-muted);
+        font-size: 12px;
+    }
+
+.review-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.review-comment {
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.review-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* Star rating */
+
+.star-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+    .star-rating span {
+        display: inline-flex;
+    }
+
+.star-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+    .star-button:hover {
+        transform: scale(1.15);
+    }
+
+    .star-button:focus-visible {
+        outline: 2px solid var(--color-primary);
+        border-radius: var(--radius-sm);
+    }
+
+    .star-button:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+.star-filled {
+    color: #fbbf24;
+}
+
+.star-empty {
+    color: var(--color-text-muted);
+}
+
+
+/* Review form */
+
+.rating-selector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 12px;
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.rating-label {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+
+/* Review details */
+
+.review-details-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.review-filters {
+    flex-wrap: wrap;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+    .drink-details-header {
+        padding: 24px;
+    }
+
+    .drink-details-main {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .drink-details-stats {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .drink-stat {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .drink-stat strong {
+            font-size: 16px;
+        }
+
+    .review-card {
+        padding: 20px;
+    }
+
+    .review-header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .review-filters .filter-input {
+        flex-basis: 100%;
+        min-width: 0;
+    }
+
+    .rating-selector .star-rating {
+        gap: 0;
+    }
+
+    .rating-selector .star-button svg {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .star-button,
+    .review-card {
+        transition: none;
+    }
+}
