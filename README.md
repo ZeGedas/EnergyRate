@@ -1,6 +1,8 @@
 # EnergyRate
 
-**Energetinių gėrimų katalogo ir atsiliepimų REST API sistema**
+**Energetinių gėrimų katalogo ir atsiliepimų saityno sistema**
+
+**Viešai pasiekiama sistema:** [EnergyRate](https://energyrate.vercel.app/)
 
 ## 1. Sprendžiamo uždavinio aprašymas
 
@@ -51,6 +53,11 @@ Visos trys rolės yra autentifikuoti naudotojai. Neprisijungęs naudotojas negal
 12. Palaikomi hierarchiniai metodai, leidžiantys gauti konkretaus gamintojo gėrimus ir konkretaus gėrimo atsiliepimus.
 13. Užtikrinama, kad prie apsaugotų endpointų negalėtų prieiti neprisijungę arba atitinkamų teisių neturintys naudotojai.
 
+14. Sistema suteikia grafinę naudotojo sąsają visoms API operacijoms pagal naudotojo rolę.
+15. Palaikomas sąrašų filtravimas ir puslapiavimas.
+16. Administratorius gali priskirti gamintojams ir gėrimams nuotraukas pagal HTTPS adresą, keisti jų mastelį, poziciją ir fono spalvą.
+17. Naudotojo sąsaja prisitaiko prie skirtingų ekranų dydžių.
+
 ## 2. Pasirinktos technologijos
 
 | Technologija | Paskirtis ir pasirinkimo priežastis |
@@ -61,11 +68,21 @@ Visos trys rolės yra autentifikuoti naudotojai. Neprisijungęs naudotojas negal
 | **JWT** | Žetonais pagrįstai naudotojų autentifikacijai ir autorizacijai. |
 | **BCrypt.Net-Next** | Slaptažodžių maišoms generuoti ir slaptažodžiams saugiai tikrinti. |
 | **Postman** | API metodų testavimui, HTTP užklausų siuntimui ir automatizuotiems testų rinkiniams vykdyti. |
+| **React** | Interaktyviai, komponentais pagrįstai naudotojo sąsajai kurti. |
+| **Vite** | Frontend kūrimo aplinkai ir produkcijos versijai kompiliuoti. |
+| **JavaScript ir CSS** | Sąsajos logikai, stiliams, animacijoms ir adaptyviam dizainui realizuoti. |
+| **React Router** | Navigacijai tarp puslapių ir apsaugotiems maršrutams realizuoti. |
+| **Axios** | HTTP užklausoms į REST API siųsti ir žetonų atnaujinimui valdyti. |
+| **Lucide React, Inter, React Hot Toast** | SVG ikonoms, šriftui ir naudotojo pranešimams realizuoti. |
+| **Microsoft Azure** | Backend ir PostgreSQL duomenų bazei talpinti. |
+| **Vercel** | Frontend aplikacijai talpinti. |
+| **GitHub** | Programiniam kodui ir versijoms saugoti. |
 
 ## 3. Sistemos architektūra
 
 Pagrindiniai sistemos komponentai:
 
+- **Frontend:** React, Vite ir CSS.
 - **Backend:** ASP.NET Core Web API.
 - **Duomenų bazė:** PostgreSQL.
 - **ORM:** Entity Framework Core.
@@ -74,6 +91,18 @@ Pagrindiniai sistemos komponentai:
 - **Testavimas:** Postman.
 
 Sistema sukurta taikant REST architektūros principus. API priima HTTP užklausas, apdoroja duomenis ir grąžina JSON formato atsakymus.
+
+Frontend su backend bendrauja HTTPS užklausomis, naudodamas JSON formatą ir JWT autentifikaciją. Backend prieigą iš frontend domeno reguliuoja CORS politika.
+
+```text
+Naudotojo naršyklė
+    ↕
+React frontend (Vercel)
+    ↕ HTTPS / JSON / JWT
+ASP.NET Core Web API (Azure App Service)
+    ↕ Entity Framework Core / Npgsql
+PostgreSQL (Azure Database for PostgreSQL)
+```
 
 ## 4. Autentifikacija ir autorizacija
 
@@ -183,19 +212,23 @@ Testavimo metu tikrinama:
 
 Testų rinkinyje naudojami atskiri Guest, Member ir Admin naudotojai. Kolekcijos užklausos vykdomos nustatyta tvarka naudojant Postman Collection Runner.
 
+### 6.1. Frontend testavimas
+
+Naudotojo sąsaja testuojama naršyklėje, tikrinant prisijungimą, registraciją, atsijungimą, žetonų atnaujinimą, CRUD operacijas pagal roles, filtravimą, puslapiavimą ir adaptyvų dizainą. Viešai publikuotos sistemos veikimas patikrintas po frontend ir backend publikavimo.
+
 ## 7. Paleidimas
 
-### Reikalavimai
+### 7.1. Backend reikalavimai
 
 - Įdiegtas .NET 10 SDK.
 - PostgreSQL duomenų bazė.
 - Visual Studio 2022 su tinkamais .NET įrankiais arba kita suderinama kūrimo aplinka.
 - Entity Framework Core CLI įrankis (`dotnet-ef`).
 
-### Paleidimo veiksmai
+### 7.2. Backend paleidimo veiksmai
 
 1. Atsisiųsk arba klonuok projekto saugyklą.
-2. Atidaryk `EnergyRate.sln` arba `EnergyRate.csproj`.
+2. Atidaryk `EnergyRate.slnx` arba `EnergyRate.csproj`.
 3. Sukurk PostgreSQL duomenų bazę.
 4. Sukonfigūruok `ConnectionStrings:Default` prisijungimo eilutę naudodamas vietinę konfigūraciją arba User Secrets.
 5. Sukonfigūruok JWT nustatymus, įskaitant slaptąjį raktą. Slaptojo rakto nereikėtų laikyti viešai prieinamame konfigūracijos faile.
@@ -214,7 +247,72 @@ Testų rinkinyje naudojami atskiri Guest, Member ir Admin naudotojai. Kolekcijos
 8. Paleisk projektą:
 
    ```bash
-   dotnet run
+   dotnet run --launch-profile https
    ```
 
-9. Jei įjungta `Development` aplinka ir sukonfigūruotas Swagger, atidaryk programos vietinį `/swagger` adresą.
+9. Jei įjungta `Development` aplinka ir sukonfigūruotas Swagger, atidaryk programos vietinį `/swagger` adresą.\
+
+Backend komandas vykdyk `EnergyRate/` kataloge, kuriame yra `EnergyRate.csproj`. Lokalus API adresas: `https://localhost:7154/api`. Jei reikia, patvirtink vietinį HTTPS sertifikatą komanda `dotnet dev-certs https --trust`.
+
+### 7.3. Frontend paleidimas
+
+Reikalinga su Vite suderinama Node.js versija ir npm. Atskirame terminale, pagrindiniame repozitorijos kataloge, vykdyk:
+
+```bash
+cd frontend
+npm install
+```
+
+Kataloge `frontend/` sukurk arba atnaujink `.env` failą:
+
+```env
+VITE_API_URL=https://localhost:7154/api
+```
+
+Paleisk frontend:
+
+```bash
+npm run dev
+```
+
+Naršyklėje atidaryk `http://localhost:5173`. Backend ir PostgreSQL turi būti paleisti. Backend CORS konfigūracijoje turi būti leidžiamas frontend adresas.
+
+Frontend kodo patikrinimas ir produkcijos versijos kompiliavimas:
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+Produkcijos versijoje API adresas nustatomas per `.env.production` arba Vercel aplinkos kintamąjį `VITE_API_URL`. `npm run preview` naudoja jau sukompiliuotą produkcijos versiją.
+
+## 8. Naudotojo sąsaja
+
+Frontend realizuotas anglų kalba, naudojant React komponentus ir tamsią spalvų paletę.
+
+- Pagrindinis puslapis, registracijos ir prisijungimo formos.
+- Gamintojų katalogas, konkretaus gamintojo gėrimų sąrašas, gėrimo ir atsiliepimo informacijos puslapiai.
+- Pagal naudotojo rolę rodomi kūrimo, redagavimo ir šalinimo veiksmai modaliniuose languose.
+- Sąrašų filtravimas ir puslapiavimas, interaktyvus įvertinimas žvaigždutėmis.
+- Nuotraukų redaktorius, leidžiantis keisti mastelį, poziciją ir fono spalvą.
+- Įvesties validacija, klaidų ir sėkmės pranešimai, užkrovimo indikatoriai bei animacijos.
+- Adaptyvus kortelių išdėstymas, mobilioji navigacija ir prie ekrano dydžio prisitaikančios nuotraukos. Pagrindinis adaptyvaus dizaino lūžio taškas – 768 px.
+
+Frontend saugo sesijos duomenis `sessionStorage` saugykloje, automatiškai prideda Access Token prie apsaugotų užklausų ir prireikus atnaujina žetonus. Prieigos teisės galutinai tikrinamos backend dalyje.
+
+## 9. Sistemos publikavimas
+
+| Komponentas | Talpinimo paslauga |
+|---|---|
+| Frontend | Vercel (Hobby) |
+| Backend | Azure App Service (F1) |
+| Duomenų bazė | Azure Database for PostgreSQL Flexible Server (B1ms) |
+| Programinis kodas | GitHub |
+
+- Frontend: https://energyrate.vercel.app/
+- REST API bazinis adresas: https://energyrate-api-d0ejfwdrfuawbdfw.denmarkeast-01.azurewebsites.net/api
+
+Frontend publikuojamas iš GitHub repozitorijos `frontend/` katalogo. `vercel.json` konfigūracija užtikrina React Router maršrutų veikimą perkraunant puslapį. Backend publikuojamas į Azure App Service naudojant .NET produkcijos versiją. Duomenų bazės prisijungimo eilutė ir JWT slaptasis raktas nustatomi Azure aplinkos kintamuosiuose, o CORS politika leidžia užklausas iš Vercel domeno.
+
+Publikuota sistema veikia nepriklausomai nuo kūrėjo kompiuterio, kol aktyvios talpinimo paslaugos ir neviršyti jų limitai.
